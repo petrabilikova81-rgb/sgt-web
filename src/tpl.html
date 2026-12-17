@@ -19,7 +19,7 @@
       <li><a href="{{ H }}#services">{{ t.nav_services }}</a></li>
       <li><a href="{{ H }}#about">{{ t.nav_about }}</a></li>
       <li><a href="contact.html" class="{{ 'cur' if page=='contact' }}">{{ t.nav_contact }}</a></li>
-      <li class="mq"><a href="{{ H }}#quote">{{ t.cta_quote }} →</a></li>
+      <li class="mq"><a href="{{ H }}#quote">{{ t.cta_short }} →</a></li>
     </ul>
     <div class="navr">
       <div class="lang">{% for l in langs %}<a href="{{ l.href }}" hreflang="{{ l.code }}" class="{{ 'on' if l.code==code }}">{{ l.label }}</a>{% endfor %}</div>

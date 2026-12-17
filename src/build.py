@@ -28,10 +28,11 @@ SERVICES = [
 
 # (code, label, output path)
 LANGS = [("en", "EN", "index.html"), ("sk", "SK", "sk/index.html"),
-         ("de", "DE", "de/index.html"), ("zh", "中文", "zh/index.html")]
+         ("de", "DE", "de/index.html"), ("es", "ES", "es/index.html"), ("zh", "中文", "zh/index.html")]
 
 T = {}
 T["en"] = dict(
+    cta_short="Get a quote",
     operated_by="Operated by",
     st150="vehicles in our partner network",
     fs_trip="Trip details", fs_contact="Your contact details",
@@ -108,6 +109,7 @@ T["en"]["js"] = dict(
     ))
 
 T["sk"] = dict(
+    cta_short="Dopyt",
     operated_by="Prevádzkovateľ:",
     st150="vozidiel v našej partnerskej sieti",
     fs_trip="Údaje o ceste", fs_contact="Vaše kontaktné údaje",
@@ -184,6 +186,7 @@ T["sk"]["js"] = dict(
     ))
 
 T["de"] = dict(
+    cta_short="Angebot",
     operated_by="Betrieben von",
     st150="Fahrzeuge in unserem Partnernetzwerk",
     fs_trip="Reisedaten", fs_contact="Ihre Kontaktdaten",
@@ -260,6 +263,7 @@ T["de"]["js"] = dict(
     ))
 
 T["zh"] = dict(
+    cta_short="询价",
     operated_by="运营方：",
     st150="辆合作伙伴车辆",
     fs_trip="行程信息", fs_contact="您的联系方式",
@@ -334,6 +338,10 @@ T["zh"]["js"] = dict(
 
         cookies=["Cookie政策", "<p>本网站不使用任何跟踪或营销Cookie。您的浏览器可能仅存储技术上必要的数据。</p>"],
     ))
+
+from lang_es import make as _make_es, PRIVACY_ES
+T["es"] = _make_es(CO)
+T["es"]["js"]["legal"]["privacy"][1] = PRIVACY_ES.format(email=CO["email"], legal=CO["legal"], address=T["es"]["address"], ico=CO["ico"])
 
 env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=True)
 tpl = env.get_template("tpl.html")
