@@ -16,6 +16,7 @@
 </head>
 <body>
 
+
 <header>
   <div class="wrap nav" id="nav">
     <a href="index.html" class="logo"><span class="lm">SGT<span class="dot">.</span></span><span class="ls">Slovakia Group Transport</span></a>
@@ -35,18 +36,71 @@
 
 <main id="top">
 
-<section class="cpage">
+
+<section id="quote" class="quote">
   <div class="wrap">
-    <div class="eyebrow">Kontakt</div>
-    <h1 class="ch1">Ozvite sa nám.</h1>
-    <p class="clead">Napíšte nám e-mail alebo zavolajte – prípadne pošlite nezáväzný dopyt online a ozveme sa vám, zvyčajne do jedného pracovného dňa.</p>
-    <div class="cgrid">
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>E-mail</b><a href="mailto:info@sgtransport.sk">info@sgtransport.sk</a></div>
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Telefón</b><a href="tel:+421900000000">+421 900 000 000</a></div>
+    <div class="side">
+      <div class="qh"><div class="eyebrow">Nezáväzný dopyt</div>
+      <h2>Povedzte nám o vašej ceste.</h2>
+      <p>Vyplňte údaje a ozveme sa vám s ponukou na mieru, zvyčajne do jedného pracovného dňa.</p></div>
+      <ol class="steps">
+        <li><i>1</i><div><b>Pošlite dopyt</b><br><span style="color:var(--muted)">Trasa, termín a veľkosť skupiny.</span></div></li>
+        <li><i>2</i><div><b>Získajte ponuku</b><br><span style="color:var(--muted)">Možnosti vozidiel a jasná cena.</span></div></li>
+        <li><i>3</i><div><b>Potvrďte a cestujte</b><br><span style="color:var(--muted)">O ostatné sa postaráme my.</span></div></li>
+      </ol>
     </div>
-    <div class="ccta"><div><h2>Povedzte nám o vašej ceste.</h2><p>Vyplňte údaje a ozveme sa vám s ponukou na mieru, zvyčajne do jedného pracovného dňa.</p></div><a href="index.html#quote" class="btn btn-p">Nezáväzný dopyt →</a></div>
+
+    <form id="qf" novalidate>
+      <div id="formBody">
+      <div class="grid">
+        <div class="fsec full"><i>1</i>Údaje o ceste</div>
+        <div class="c2">
+          <label>Typ cesty</label>
+          <div class="seg">
+            <label><input type="radio" name="trip_type" value="One way" checked><span>Jednosmerná</span></label>
+            <label><input type="radio" name="trip_type" value="Return"><span>Spiatočná</span></label>
+            <label><input type="radio" name="trip_type" value="Multi-day tour"><span>Viacdňová</span></label>
+          </div>
+        </div>
+        <div class="c2">
+          <label for="service">Služba <em>*</em></label>
+          <select id="service" name="service" required>
+            <option value="">Vyberte službu</option>
+            <option value="Coach &amp; Bus Hire">Prenájom autobusov</option>
+            <option value="Minibus &amp; Van Hire">Minibusy a dodávky</option>
+            <option value="VIP Car Transport">VIP autá a limuzíny</option>
+            <option value="Airport Transfer">Letiskové transfery</option>
+            <option value="Not sure – please advise">Neviem – poraďte mi</option>
+          </select>
+        </div>
+        <div class="c2"><label for="from">Miesto vyzdvihnutia <em>*</em></label><input id="from" name="pickup" required placeholder="napr. Letisko Viedeň"></div>
+        <div class="c2"><label for="to">Cieľ cesty <em>*</em></label><input id="to" name="destination" required placeholder="napr. Bratislava, hotel …"></div>
+        <div><label for="date">Dátum odchodu <em>*</em></label><input id="date" type="date" name="departure_date" required></div>
+        <div><label for="time">Čas vyzdvihnutia</label><input id="time" type="time" name="pickup_time"></div>
+        <div id="retWrap" style="display:none"><label for="rdate">Dátum návratu / konca</label><input id="rdate" type="date" name="return_date"></div>
+        <div><label for="pax">Počet osôb <em>*</em></label><input id="pax" type="number" min="1" max="999" name="passengers" required placeholder="napr. 45"></div>
+        <div class="full"><label for="notes">Program a poznámky</label><textarea rows="2" id="notes" name="message" placeholder="Zastávky, batožina, špeciálne požiadavky, rozpočet…"></textarea></div>
+
+        <div class="fsec full sep"><i>2</i>Vaše kontaktné údaje</div>
+        <div class="cm"><label for="name">Meno a priezvisko <em>*</em></label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="cm"><label for="company">Spoločnosť</label><input id="company" name="company" autocomplete="organization"></div>
+        <div class="cm"><label for="email">E-mail <em>*</em></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+        <div class="cm"><label for="phone">Telefón</label><input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="+421 …"></div>
+
+        <div class="full chk"><input type="checkbox" id="gdpr" required><label for="gdpr" style="margin:0;font-weight:400">Beriem na vedomie, že moje osobné údaje budú spracované na účely prípravy ponuky podľa zásad <a href="#" data-modal="privacy">Ochrana osobných údajov</a>. <em>*</em></label></div>
+        <input type="hidden" name="language" value="SK">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot">
+        <span style="font-size:13px;color:var(--muted)"><em style="color:#b3261e;font-style:normal">*</em> povinné</span>
+        <button class="btn btn-p" type="submit" id="sendBtn">Odoslať dopyt →</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      </div>
+    </form>
   </div>
 </section>
+
 
 </main>
 
@@ -75,7 +129,7 @@ const FORM_CONFIG = {
   subject: "New quote request (SK) – SGT website"
 };
 /* ================================================== */
-const T = {"err_cfg": "Formul\u00e1r e\u0161te nie je pripojen\u00fd: dopl\u0148te pr\u00edstupov\u00fd k\u013e\u00fa\u010d Web3Forms vo FORM_CONFIG.", "err_fill": "Vypl\u0148te pros\u00edm spr\u00e1vne v\u0161etky povinn\u00e9 polia.", "err_send": "\u013dutujeme, dopyt sa nepodarilo odosla\u0165. Sk\u00faste to znova alebo n\u00e1m nap\u00ed\u0161te na info@sgtransport.sk.", "legal": {"company": ["\u00dadaje o spolo\u010dnosti", "\u003ctable class=\u0027cotable\u0027\u003e\u003ctr\u003e\u003ctd\u003eObchodn\u00e9 meno\u003c/td\u003e\u003ctd\u003eLuxDesign, s.r.o.\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eS\u00eddlo\u003c/td\u003e\u003ctd\u003e\u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slovensko\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eI\u010cO\u003c/td\u003e\u003ctd\u003e36 675 636\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eI\u010c DPH\u003c/td\u003e\u003ctd\u003eSK2022263089\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eObchodn\u00fd register\u003c/td\u003e\u003ctd\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eE-mail\u003c/td\u003e\u003ctd\u003einfo@sgtransport.sk\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eTelef\u00f3n\u003c/td\u003e\u003ctd\u003e+421 900 000 000\u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e"], "cookies": ["Z\u00e1sady cookies", "\u003cp\u003eT\u00e1to str\u00e1nka nepou\u017e\u00edva sledovacie ani marketingov\u00e9 cookies. V\u00e1\u0161 prehliada\u010d m\u00f4\u017ee uklada\u0165 len technicky nevyhnutn\u00e9 \u00fadaje.\u003c/p\u003e"], "privacy": ["Ochrana osobn\u00fdch \u00fadajov", "\n\u003cp\u003e\u003cb\u003e1. Prev\u00e1dzkovate\u013e.\u003c/b\u003e Prev\u00e1dzkovate\u013eom osobn\u00fdch \u00fadajov je spolo\u010dnos\u0165 LuxDesign, s.r.o., so s\u00eddlom \u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slovensko, I\u010cO: 36 675 636, ktor\u00e1 prev\u00e1dzkuje zna\u010dku SGT \u2013 Slovakia Group Transport. Kontakt vo veciach ochrany osobn\u00fdch \u00fadajov: info@sgtransport.sk.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e2. Ak\u00e9 \u00fadaje sprac\u00favame.\u003c/b\u003e \u00dadaje, ktor\u00e9 zad\u00e1te do dopytov\u00e9ho formul\u00e1ra: meno a priezvisko, spolo\u010dnos\u0165, e-mail, telef\u00f3n a \u00fadaje o ceste (trasa, term\u00edn, po\u010det os\u00f4b, pozn\u00e1mky).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e3. \u00da\u010del a pr\u00e1vny z\u00e1klad.\u003c/b\u003e \u00dadaje sprac\u00favame len na pr\u00edpravu a zaslanie cenovej ponuky a na komunik\u00e1ciu o va\u0161om dopyte. Pr\u00e1vnym z\u00e1kladom je vykonanie opatren\u00ed pred uzavret\u00edm zmluvy na va\u0161u \u017eiados\u0165 (\u010dl. 6 ods. 1 p\u00edsm. b) GDPR). Pri z\u00e1stupcoch firemn\u00fdch klientov je pr\u00e1vnym z\u00e1kladom aj n\u00e1\u0161 opr\u00e1vnen\u00fd z\u00e1ujem na obchodnej komunik\u00e1cii (\u010dl. 6 ods. 1 p\u00edsm. f) GDPR). \u00dadaje nepou\u017e\u00edvame na marketing bez v\u00e1\u0161ho samostatn\u00e9ho s\u00fahlasu.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e4. Pr\u00edjemcovia.\u003c/b\u003e \u00dadaje m\u00f4\u017eu sprac\u00fava\u0165 na\u0161i sprostredkovatelia: slu\u017eba Web3Forms, ktor\u00e1 doru\u010duje formul\u00e1r, a poskytovate\u013e na\u0161ej e-mailovej schr\u00e1nky. Ak sa dopyt zmen\u00ed na objedn\u00e1vku, nevyhnutn\u00e9 \u00fadaje o ceste poskytneme dopravcovi z na\u0161ej partnerskej siete, ktor\u00fd prepravu vykon\u00e1. \u00dadaje m\u00f4\u017eeme poskytn\u00fa\u0165 aj org\u00e1nom verejnej moci, ak to vy\u017eaduje z\u00e1kon.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e5. Prenos mimo E\u00da.\u003c/b\u003e Niektor\u00ed poskytovatelia slu\u017eieb m\u00f4\u017eu \u00fadaje sprac\u00fava\u0165 aj v USA. Prenos sa uskuto\u010d\u0148uje na z\u00e1klade r\u00e1mca EU\u2013US Data Privacy Framework alebo \u0161tandardn\u00fdch zmluvn\u00fdch dolo\u017eiek Eur\u00f3pskej komisie.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e6. Doba uchov\u00e1vania.\u003c/b\u003e Dopyty, z ktor\u00fdch nevznikla objedn\u00e1vka, vyma\u017eeme najnesk\u00f4r do 24 mesiacov. Ak uzavrieme zmluvu, \u00fadaje uchov\u00e1vame po dobu, ktor\u00fa vy\u017eaduj\u00fa \u00fa\u010dtovn\u00e9 a da\u0148ov\u00e9 predpisy.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e7. Va\u0161e pr\u00e1va.\u003c/b\u003e M\u00e1te pr\u00e1vo na pr\u00edstup k \u00fadajom, ich opravu, vymazanie, obmedzenie sprac\u00favania, prenosnos\u0165 a pr\u00e1vo namieta\u0165 proti sprac\u00favaniu na z\u00e1klade opr\u00e1vnen\u00e9ho z\u00e1ujmu. \u017diados\u0165 po\u0161lite na info@sgtransport.sk. M\u00e1te tie\u017e pr\u00e1vo poda\u0165 s\u0165a\u017enos\u0165 \u00daradu na ochranu osobn\u00fdch \u00fadajov Slovenskej republiky (dataprotection.gov.sk).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e8. Poskytnutie \u00fadajov\u003c/b\u003e je dobrovo\u013en\u00e9, bez nich v\u00e1m v\u0161ak nevieme pripravi\u0165 ponuku. Nerob\u00edme automatizovan\u00e9 rozhodovanie ani profilovanie.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e9. Cookies.\u003c/b\u003e Web nepou\u017e\u00edva sledovacie ani marketingov\u00e9 cookies.\u003c/p\u003e\n"], "terms": ["V\u0161eobecn\u00e9 obchodn\u00e9 podmienky", "\u003cp\u003eSem vlo\u017ete znenie va\u0161ich v\u0161eobecn\u00fdch obchodn\u00fdch podmienok alebo odkaz na PDF dokument.\u003c/p\u003e"]}, "send": "Odosla\u0165 dopyt", "sending": "Odosielam\u2026", "sent": "V\u00e1\u0161 dopyt bol odoslan\u00fd. \u010coskoro v\u00e1m odpovieme na %s.", "thanks": "\u010eakujeme, %s!"};
+const T = {"err_cfg": "Formul\u00e1r e\u0161te nie je pripojen\u00fd: dopl\u0148te pr\u00edstupov\u00fd k\u013e\u00fa\u010d Web3Forms vo FORM_CONFIG.", "err_fill": "Vypl\u0148te pros\u00edm spr\u00e1vne v\u0161etky povinn\u00e9 polia.", "err_send": "\u013dutujeme, dopyt sa nepodarilo odosla\u0165. Sk\u00faste to pros\u00edm o chv\u00ed\u013eu znova.", "legal": {"cookies": ["Z\u00e1sady cookies", "\u003cp\u003eT\u00e1to str\u00e1nka nepou\u017e\u00edva sledovacie ani marketingov\u00e9 cookies. V\u00e1\u0161 prehliada\u010d m\u00f4\u017ee uklada\u0165 len technicky nevyhnutn\u00e9 \u00fadaje.\u003c/p\u003e"], "privacy": ["Ochrana osobn\u00fdch \u00fadajov", "\n\u003cp\u003e\u003cb\u003e1. Prev\u00e1dzkovate\u013e.\u003c/b\u003e Prev\u00e1dzkovate\u013eom osobn\u00fdch \u00fadajov je spolo\u010dnos\u0165 LuxDesign, s.r.o., so s\u00eddlom \u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slovensko, I\u010cO: 36 675 636, ktor\u00e1 prev\u00e1dzkuje zna\u010dku SGT \u2013 Slovakia Group Transport. Kontakt vo veciach ochrany osobn\u00fdch \u00fadajov: info@sgtransport.sk.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e2. Ak\u00e9 \u00fadaje sprac\u00favame.\u003c/b\u003e \u00dadaje, ktor\u00e9 zad\u00e1te do dopytov\u00e9ho formul\u00e1ra: meno a priezvisko, spolo\u010dnos\u0165, e-mail, telef\u00f3n a \u00fadaje o ceste (trasa, term\u00edn, po\u010det os\u00f4b, pozn\u00e1mky).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e3. \u00da\u010del a pr\u00e1vny z\u00e1klad.\u003c/b\u003e \u00dadaje sprac\u00favame len na pr\u00edpravu a zaslanie cenovej ponuky a na komunik\u00e1ciu o va\u0161om dopyte. Pr\u00e1vnym z\u00e1kladom je vykonanie opatren\u00ed pred uzavret\u00edm zmluvy na va\u0161u \u017eiados\u0165 (\u010dl. 6 ods. 1 p\u00edsm. b) GDPR). Pri z\u00e1stupcoch firemn\u00fdch klientov je pr\u00e1vnym z\u00e1kladom aj n\u00e1\u0161 opr\u00e1vnen\u00fd z\u00e1ujem na obchodnej komunik\u00e1cii (\u010dl. 6 ods. 1 p\u00edsm. f) GDPR). \u00dadaje nepou\u017e\u00edvame na marketing bez v\u00e1\u0161ho samostatn\u00e9ho s\u00fahlasu.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e4. Pr\u00edjemcovia.\u003c/b\u003e \u00dadaje m\u00f4\u017eu sprac\u00fava\u0165 na\u0161i sprostredkovatelia: slu\u017eba Web3Forms, ktor\u00e1 doru\u010duje formul\u00e1r, a poskytovate\u013e na\u0161ej e-mailovej schr\u00e1nky. Ak sa dopyt zmen\u00ed na objedn\u00e1vku, nevyhnutn\u00e9 \u00fadaje o ceste poskytneme dopravcovi z na\u0161ej partnerskej siete, ktor\u00fd prepravu vykon\u00e1. \u00dadaje m\u00f4\u017eeme poskytn\u00fa\u0165 aj org\u00e1nom verejnej moci, ak to vy\u017eaduje z\u00e1kon.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e5. Prenos mimo E\u00da.\u003c/b\u003e Niektor\u00ed poskytovatelia slu\u017eieb m\u00f4\u017eu \u00fadaje sprac\u00fava\u0165 aj v USA. Prenos sa uskuto\u010d\u0148uje na z\u00e1klade r\u00e1mca EU\u2013US Data Privacy Framework alebo \u0161tandardn\u00fdch zmluvn\u00fdch dolo\u017eiek Eur\u00f3pskej komisie.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e6. Doba uchov\u00e1vania.\u003c/b\u003e Dopyty, z ktor\u00fdch nevznikla objedn\u00e1vka, vyma\u017eeme najnesk\u00f4r do 24 mesiacov. Ak uzavrieme zmluvu, \u00fadaje uchov\u00e1vame po dobu, ktor\u00fa vy\u017eaduj\u00fa \u00fa\u010dtovn\u00e9 a da\u0148ov\u00e9 predpisy.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e7. Va\u0161e pr\u00e1va.\u003c/b\u003e M\u00e1te pr\u00e1vo na pr\u00edstup k \u00fadajom, ich opravu, vymazanie, obmedzenie sprac\u00favania, prenosnos\u0165 a pr\u00e1vo namieta\u0165 proti sprac\u00favaniu na z\u00e1klade opr\u00e1vnen\u00e9ho z\u00e1ujmu. \u017diados\u0165 po\u0161lite na info@sgtransport.sk. M\u00e1te tie\u017e pr\u00e1vo poda\u0165 s\u0165a\u017enos\u0165 \u00daradu na ochranu osobn\u00fdch \u00fadajov Slovenskej republiky (dataprotection.gov.sk).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e8. Poskytnutie \u00fadajov\u003c/b\u003e je dobrovo\u013en\u00e9, bez nich v\u00e1m v\u0161ak nevieme pripravi\u0165 ponuku. Nerob\u00edme automatizovan\u00e9 rozhodovanie ani profilovanie.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e9. Cookies.\u003c/b\u003e Web nepou\u017e\u00edva sledovacie ani marketingov\u00e9 cookies.\u003c/p\u003e\n"], "terms": ["V\u0161eobecn\u00e9 obchodn\u00e9 podmienky", "\u003cp\u003eSem vlo\u017ete znenie va\u0161ich v\u0161eobecn\u00fdch obchodn\u00fdch podmienok alebo odkaz na PDF dokument.\u003c/p\u003e"]}, "send": "Odosla\u0165 dopyt", "sending": "Odosielam\u2026", "sent": "V\u00e1\u0161 dopyt bol odoslan\u00fd. \u010coskoro v\u00e1m odpovieme na %s.", "thanks": "\u010eakujeme, %s!"};
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('#nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));

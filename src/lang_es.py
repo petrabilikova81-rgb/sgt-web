@@ -68,7 +68,7 @@ def make(CO):
         sending="Enviando…", send="Enviar solicitud",
         err_fill="Rellene correctamente todos los campos obligatorios.",
         err_cfg="El formulario aún no está conectado: añada su clave de acceso de Web3Forms en FORM_CONFIG.",
-        err_send=f"Lo sentimos, no se pudo enviar la solicitud. Inténtelo de nuevo o escríbanos a {CO['email']}.",
+        err_send="Lo sentimos, no se pudo enviar la solicitud. Inténtelo de nuevo en unos momentos.",
         thanks="¡Gracias, %s!", sent="Su solicitud ha sido enviada. Le responderemos pronto a %s.",
         legal=dict(
             company=["Datos de la empresa", f"<table class='cotable'>{rows}</table>"],

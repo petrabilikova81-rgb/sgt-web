@@ -16,6 +16,7 @@
 </head>
 <body>
 
+
 <header>
   <div class="wrap nav" id="nav">
     <a href="index.html" class="logo"><span class="lm">SGT<span class="dot">.</span></span><span class="ls">Slovakia Group Transport</span></a>
@@ -35,18 +36,71 @@
 
 <main id="top">
 
-<section class="cpage">
+
+<section id="quote" class="quote">
   <div class="wrap">
-    <div class="eyebrow">Kontakt</div>
-    <h1 class="ch1">Nehmen Sie Kontakt auf.</h1>
-    <p class="clead">Schreiben Sie uns eine E-Mail oder rufen Sie an – oder fordern Sie online ein Angebot an. Wir melden uns in der Regel innerhalb eines Werktages.</p>
-    <div class="cgrid">
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>E-Mail</b><a href="mailto:info@sgtransport.sk">info@sgtransport.sk</a></div>
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Telefon</b><a href="tel:+421900000000">+421 900 000 000</a></div>
+    <div class="side">
+      <div class="qh"><div class="eyebrow">Angebot anfordern</div>
+      <h2>Erzählen Sie uns von Ihrer Reise.</h2>
+      <p>Füllen Sie die Angaben aus – Sie erhalten in der Regel innerhalb eines Werktages ein individuelles Angebot.</p></div>
+      <ol class="steps">
+        <li><i>1</i><div><b>Anfrage senden</b><br><span style="color:var(--muted)">Route, Termine und Gruppengröße.</span></div></li>
+        <li><i>2</i><div><b>Angebot erhalten</b><br><span style="color:var(--muted)">Fahrzeugoptionen und ein klarer Preis.</span></div></li>
+        <li><i>3</i><div><b>Bestätigen &amp; reisen</b><br><span style="color:var(--muted)">Um den Rest kümmern wir uns.</span></div></li>
+      </ol>
     </div>
-    <div class="ccta"><div><h2>Erzählen Sie uns von Ihrer Reise.</h2><p>Füllen Sie die Angaben aus – Sie erhalten in der Regel innerhalb eines Werktages ein individuelles Angebot.</p></div><a href="index.html#quote" class="btn btn-p">Angebot anfordern →</a></div>
+
+    <form id="qf" novalidate>
+      <div id="formBody">
+      <div class="grid">
+        <div class="fsec full"><i>1</i>Reisedaten</div>
+        <div class="c2">
+          <label>Fahrtart</label>
+          <div class="seg">
+            <label><input type="radio" name="trip_type" value="One way" checked><span>Einfache Fahrt</span></label>
+            <label><input type="radio" name="trip_type" value="Return"><span>Hin &amp; zurück</span></label>
+            <label><input type="radio" name="trip_type" value="Multi-day tour"><span>Mehrtägig</span></label>
+          </div>
+        </div>
+        <div class="c2">
+          <label for="service">Leistung <em>*</em></label>
+          <select id="service" name="service" required>
+            <option value="">Leistung auswählen</option>
+            <option value="Coach &amp; Bus Hire">Reisebus &amp; Busvermietung</option>
+            <option value="Minibus &amp; Van Hire">Minibus &amp; Van</option>
+            <option value="VIP Car Transport">VIP-Fahrzeuge &amp; Limousinen</option>
+            <option value="Airport Transfer">Flughafentransfers</option>
+            <option value="Not sure – please advise">Noch unsicher – bitte beraten</option>
+          </select>
+        </div>
+        <div class="c2"><label for="from">Abholort <em>*</em></label><input id="from" name="pickup" required placeholder="z. B. Flughafen Wien"></div>
+        <div class="c2"><label for="to">Zielort <em>*</em></label><input id="to" name="destination" required placeholder="z. B. Bratislava, Hotel …"></div>
+        <div><label for="date">Abfahrtsdatum <em>*</em></label><input id="date" type="date" name="departure_date" required></div>
+        <div><label for="time">Abholzeit</label><input id="time" type="time" name="pickup_time"></div>
+        <div id="retWrap" style="display:none"><label for="rdate">Rückreise- / Enddatum</label><input id="rdate" type="date" name="return_date"></div>
+        <div><label for="pax">Personen <em>*</em></label><input id="pax" type="number" min="1" max="999" name="passengers" required placeholder="z. B. 45"></div>
+        <div class="full"><label for="notes">Reiseverlauf &amp; Hinweise</label><textarea rows="2" id="notes" name="message" placeholder="Zwischenstopps, Gepäck, besondere Wünsche, Budget…"></textarea></div>
+
+        <div class="fsec full sep"><i>2</i>Ihre Kontaktdaten</div>
+        <div class="cm"><label for="name">Vor- und Nachname <em>*</em></label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="cm"><label for="company">Firma</label><input id="company" name="company" autocomplete="organization"></div>
+        <div class="cm"><label for="email">E-Mail <em>*</em></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+        <div class="cm"><label for="phone">Telefon</label><input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="+421 …"></div>
+
+        <div class="full chk"><input type="checkbox" id="gdpr" required><label for="gdpr" style="margin:0;font-weight:400">Ich nehme zur Kenntnis, dass meine personenbezogenen Daten zur Erstellung eines Angebots gemäß der <a href="#" data-modal="privacy">Datenschutzerklärung</a> verarbeitet werden. <em>*</em></label></div>
+        <input type="hidden" name="language" value="DE">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot">
+        <span style="font-size:13px;color:var(--muted)"><em style="color:#b3261e;font-style:normal">*</em> Pflichtfeld</span>
+        <button class="btn btn-p" type="submit" id="sendBtn">Anfrage senden →</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      </div>
+    </form>
   </div>
 </section>
+
 
 </main>
 
@@ -75,7 +129,7 @@ const FORM_CONFIG = {
   subject: "New quote request (DE) – SGT website"
 };
 /* ================================================== */
-const T = {"err_cfg": "Das Formular ist noch nicht verbunden: Web3Forms-Zugangsschl\u00fcssel in FORM_CONFIG eintragen.", "err_fill": "Bitte f\u00fcllen Sie alle Pflichtfelder korrekt aus.", "err_send": "Die Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@sgtransport.sk.", "legal": {"company": ["Impressum", "\u003ctable class=\u0027cotable\u0027\u003e\u003ctr\u003e\u003ctd\u003eFirmenname\u003c/td\u003e\u003ctd\u003eLuxDesign, s.r.o.\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eSitz\u003c/td\u003e\u003ctd\u003e\u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slowakei\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eFirmen-ID (I\u010cO)\u003c/td\u003e\u003ctd\u003e36 675 636\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eUSt-IdNr. (I\u010c DPH)\u003c/td\u003e\u003ctd\u003eSK2022263089\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eHandelsregister\u003c/td\u003e\u003ctd\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eE-Mail\u003c/td\u003e\u003ctd\u003einfo@sgtransport.sk\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eTelefon\u003c/td\u003e\u003ctd\u003e+421 900 000 000\u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e"], "cookies": ["Cookie-Richtlinie", "\u003cp\u003eDiese Website verwendet keine Tracking- oder Marketing-Cookies. Ihr Browser speichert gegebenenfalls nur technisch notwendige Daten.\u003c/p\u003e"], "privacy": ["Datenschutzerkl\u00e4rung", "\n\u003cp\u003e\u003cb\u003e1. Verantwortlicher.\u003c/b\u003e Verantwortlich f\u00fcr die Verarbeitung Ihrer personenbezogenen Daten ist die LuxDesign, s.r.o., Sitz \u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slowakei, Firmen-ID (I\u010cO): 36 675 636, die die Marke SGT \u2013 Slovakia Group Transport betreibt. Kontakt in Datenschutzfragen: info@sgtransport.sk.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e2. Welche Daten wir verarbeiten.\u003c/b\u003e Die Daten, die Sie im Anfrageformular angeben: Vor- und Nachname, Firma, E-Mail, Telefon und Reisedaten (Route, Termine, Personenzahl, Hinweise).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e3. Zweck und Rechtsgrundlage.\u003c/b\u003e Wir verarbeiten die Daten ausschlie\u00dflich zur Erstellung und \u00dcbermittlung eines Angebots und zur Kommunikation \u00fcber Ihre Anfrage. Rechtsgrundlage ist die Durchf\u00fchrung vorvertraglicher Ma\u00dfnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Bei Vertretern von Gesch\u00e4ftskunden ist Rechtsgrundlage zudem unser berechtigtes Interesse an gesch\u00e4ftlicher Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). Ohne Ihre gesonderte Einwilligung nutzen wir die Daten nicht f\u00fcr Werbung.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e4. Empf\u00e4nger.\u003c/b\u003e Die Daten k\u00f6nnen von unseren Auftragsverarbeitern verarbeitet werden: Web3Forms, das das Formular zustellt, und dem Anbieter unseres E-Mail-Postfachs. Wird aus der Anfrage ein Auftrag, geben wir die notwendigen Reisedaten an das Busunternehmen aus unserem Partnernetzwerk weiter, das die Bef\u00f6rderung durchf\u00fchrt. Beh\u00f6rden erhalten Daten, soweit dies gesetzlich vorgeschrieben ist.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e5. \u00dcbermittlung au\u00dferhalb der EU.\u003c/b\u003e Einige Dienstleister k\u00f6nnen Daten auch in den USA verarbeiten. Die \u00dcbermittlung erfolgt auf Grundlage des EU-US Data Privacy Framework oder der Standardvertragsklauseln der Europ\u00e4ischen Kommission.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e6. Speicherdauer.\u003c/b\u003e Anfragen, aus denen kein Auftrag entsteht, l\u00f6schen wir sp\u00e4testens nach 24 Monaten. Kommt ein Vertrag zustande, speichern wir die Daten so lange, wie es buchhalterische und steuerliche Vorschriften verlangen.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e7. Ihre Rechte.\u003c/b\u003e Sie haben das Recht auf Auskunft, Berichtigung, L\u00f6schung, Einschr\u00e4nkung der Verarbeitung, Daten\u00fcbertragbarkeit sowie das Recht auf Widerspruch gegen eine Verarbeitung aufgrund berechtigten Interesses. Ihre Anfrage senden Sie an info@sgtransport.sk. Sie k\u00f6nnen sich au\u00dferdem beim Amt f\u00fcr den Schutz personenbezogener Daten der Slowakischen Republik beschweren (dataprotection.gov.sk).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e8. Die Angabe der Daten\u003c/b\u003e ist freiwillig, ohne sie k\u00f6nnen wir jedoch kein Angebot erstellen. Es findet keine automatisierte Entscheidungsfindung oder Profilerstellung statt.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e9. Cookies.\u003c/b\u003e Diese Website verwendet keine Tracking- oder Marketing-Cookies.\u003c/p\u003e\n"], "terms": ["Allgemeine Gesch\u00e4ftsbedingungen", "\u003cp\u003eF\u00fcgen Sie hier Ihre Allgemeinen Gesch\u00e4ftsbedingungen ein oder verlinken Sie ein PDF-Dokument.\u003c/p\u003e"]}, "send": "Anfrage senden", "sending": "Wird gesendet\u2026", "sent": "Ihre Anfrage wurde gesendet. Wir antworten Ihnen in K\u00fcrze an %s.", "thanks": "Vielen Dank, %s!"};
+const T = {"err_cfg": "Das Formular ist noch nicht verbunden: Web3Forms-Zugangsschl\u00fcssel in FORM_CONFIG eintragen.", "err_fill": "Bitte f\u00fcllen Sie alle Pflichtfelder korrekt aus.", "err_send": "Die Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es in K\u00fcrze erneut.", "legal": {"cookies": ["Cookie-Richtlinie", "\u003cp\u003eDiese Website verwendet keine Tracking- oder Marketing-Cookies. Ihr Browser speichert gegebenenfalls nur technisch notwendige Daten.\u003c/p\u003e"], "privacy": ["Datenschutzerkl\u00e4rung", "\n\u003cp\u003e\u003cb\u003e1. Verantwortlicher.\u003c/b\u003e Verantwortlich f\u00fcr die Verarbeitung Ihrer personenbezogenen Daten ist die LuxDesign, s.r.o., Sitz \u010cere\u0161\u0148ov\u00e1 1677/13, 900 41 Rovinka, Slowakei, Firmen-ID (I\u010cO): 36 675 636, die die Marke SGT \u2013 Slovakia Group Transport betreibt. Kontakt in Datenschutzfragen: info@sgtransport.sk.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e2. Welche Daten wir verarbeiten.\u003c/b\u003e Die Daten, die Sie im Anfrageformular angeben: Vor- und Nachname, Firma, E-Mail, Telefon und Reisedaten (Route, Termine, Personenzahl, Hinweise).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e3. Zweck und Rechtsgrundlage.\u003c/b\u003e Wir verarbeiten die Daten ausschlie\u00dflich zur Erstellung und \u00dcbermittlung eines Angebots und zur Kommunikation \u00fcber Ihre Anfrage. Rechtsgrundlage ist die Durchf\u00fchrung vorvertraglicher Ma\u00dfnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Bei Vertretern von Gesch\u00e4ftskunden ist Rechtsgrundlage zudem unser berechtigtes Interesse an gesch\u00e4ftlicher Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). Ohne Ihre gesonderte Einwilligung nutzen wir die Daten nicht f\u00fcr Werbung.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e4. Empf\u00e4nger.\u003c/b\u003e Die Daten k\u00f6nnen von unseren Auftragsverarbeitern verarbeitet werden: Web3Forms, das das Formular zustellt, und dem Anbieter unseres E-Mail-Postfachs. Wird aus der Anfrage ein Auftrag, geben wir die notwendigen Reisedaten an das Busunternehmen aus unserem Partnernetzwerk weiter, das die Bef\u00f6rderung durchf\u00fchrt. Beh\u00f6rden erhalten Daten, soweit dies gesetzlich vorgeschrieben ist.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e5. \u00dcbermittlung au\u00dferhalb der EU.\u003c/b\u003e Einige Dienstleister k\u00f6nnen Daten auch in den USA verarbeiten. Die \u00dcbermittlung erfolgt auf Grundlage des EU-US Data Privacy Framework oder der Standardvertragsklauseln der Europ\u00e4ischen Kommission.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e6. Speicherdauer.\u003c/b\u003e Anfragen, aus denen kein Auftrag entsteht, l\u00f6schen wir sp\u00e4testens nach 24 Monaten. Kommt ein Vertrag zustande, speichern wir die Daten so lange, wie es buchhalterische und steuerliche Vorschriften verlangen.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e7. Ihre Rechte.\u003c/b\u003e Sie haben das Recht auf Auskunft, Berichtigung, L\u00f6schung, Einschr\u00e4nkung der Verarbeitung, Daten\u00fcbertragbarkeit sowie das Recht auf Widerspruch gegen eine Verarbeitung aufgrund berechtigten Interesses. Ihre Anfrage senden Sie an info@sgtransport.sk. Sie k\u00f6nnen sich au\u00dferdem beim Amt f\u00fcr den Schutz personenbezogener Daten der Slowakischen Republik beschweren (dataprotection.gov.sk).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e8. Die Angabe der Daten\u003c/b\u003e ist freiwillig, ohne sie k\u00f6nnen wir jedoch kein Angebot erstellen. Es findet keine automatisierte Entscheidungsfindung oder Profilerstellung statt.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e9. Cookies.\u003c/b\u003e Diese Website verwendet keine Tracking- oder Marketing-Cookies.\u003c/p\u003e\n"], "terms": ["Allgemeine Gesch\u00e4ftsbedingungen", "\u003cp\u003eF\u00fcgen Sie hier Ihre Allgemeinen Gesch\u00e4ftsbedingungen ein oder verlinken Sie ein PDF-Dokument.\u003c/p\u003e"]}, "send": "Anfrage senden", "sending": "Wird gesendet\u2026", "sent": "Ihre Anfrage wurde gesendet. Wir antworten Ihnen in K\u00fcrze an %s.", "thanks": "Vielen Dank, %s!"};
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('#nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));

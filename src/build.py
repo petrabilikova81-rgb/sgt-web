@@ -98,7 +98,7 @@ T["en"]["js"] = dict(
     sending="Sending…", send="Send request",
     err_fill="Please fill in all required fields correctly.",
     err_cfg="The form is not connected yet: add your Web3Forms access key in FORM_CONFIG.",
-    err_send=f"Sorry, the request could not be sent. Please try again or e-mail us at {CO['email']}.",
+    err_send="Sorry, the request could not be sent. Please try again in a moment.",
     thanks="Thank you, %s!", sent="Your request has been sent. We will reply to %s shortly.",
     legal=dict(
         company=["Company details", f"<table class='cotable'><tr><td>Company name</td><td>{CO['legal']}</td></tr><tr><td>Registered office</td><td>{T['en']['address']}</td></tr><tr><td>Company ID (IČO)</td><td>{CO['ico']}</td></tr><tr><td>VAT ID (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>Commercial register</td><td>{T['en']['register']}</td></tr><tr><td>E-mail</td><td>{CO['email']}</td></tr><tr><td>Phone</td><td>{CO['phone']}</td></tr></table>"],
@@ -175,7 +175,7 @@ T["sk"]["js"] = dict(
     sending="Odosielam…", send="Odoslať dopyt",
     err_fill="Vyplňte prosím správne všetky povinné polia.",
     err_cfg="Formulár ešte nie je pripojený: doplňte prístupový kľúč Web3Forms vo FORM_CONFIG.",
-    err_send=f"Ľutujeme, dopyt sa nepodarilo odoslať. Skúste to znova alebo nám napíšte na {CO['email']}.",
+    err_send="Ľutujeme, dopyt sa nepodarilo odoslať. Skúste to prosím o chvíľu znova.",
     thanks="Ďakujeme, %s!", sent="Váš dopyt bol odoslaný. Čoskoro vám odpovieme na %s.",
     legal=dict(
         company=["Údaje o spoločnosti", f"<table class='cotable'><tr><td>Obchodné meno</td><td>{CO['legal']}</td></tr><tr><td>Sídlo</td><td>{T['sk']['address']}</td></tr><tr><td>IČO</td><td>{CO['ico']}</td></tr><tr><td>IČ DPH</td><td>{CO['icdph']}</td></tr><tr><td>Obchodný register</td><td>{T['sk']['register']}</td></tr><tr><td>E-mail</td><td>{CO['email']}</td></tr><tr><td>Telefón</td><td>{CO['phone']}</td></tr></table>"],
@@ -252,7 +252,7 @@ T["de"]["js"] = dict(
     sending="Wird gesendet…", send="Anfrage senden",
     err_fill="Bitte füllen Sie alle Pflichtfelder korrekt aus.",
     err_cfg="Das Formular ist noch nicht verbunden: Web3Forms-Zugangsschlüssel in FORM_CONFIG eintragen.",
-    err_send=f"Die Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an {CO['email']}.",
+    err_send="Die Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es in Kürze erneut.",
     thanks="Vielen Dank, %s!", sent="Ihre Anfrage wurde gesendet. Wir antworten Ihnen in Kürze an %s.",
     legal=dict(
         company=["Impressum", f"<table class='cotable'><tr><td>Firmenname</td><td>{CO['legal']}</td></tr><tr><td>Sitz</td><td>{T['de']['address']}</td></tr><tr><td>Firmen-ID (IČO)</td><td>{CO['ico']}</td></tr><tr><td>USt-IdNr. (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>Handelsregister</td><td>{T['de']['register']}</td></tr><tr><td>E-Mail</td><td>{CO['email']}</td></tr><tr><td>Telefon</td><td>{CO['phone']}</td></tr></table>"],
@@ -329,7 +329,7 @@ T["zh"]["js"] = dict(
     sending="正在发送…", send="提交询价",
     err_fill="请正确填写所有必填项。",
     err_cfg="表单尚未连接：请在 FORM_CONFIG 中填写 Web3Forms 访问密钥。",
-    err_send=f"抱歉，询价未能发送。请重试或发送邮件至 {CO['email']}。",
+    err_send="抱歉，询价未能发送。请稍后重试。",
     thanks="谢谢您，%s！", sent="您的询价已发送。我们将尽快回复至 %s。",
     legal=dict(
         company=["公司信息", f"<table class='cotable'><tr><td>公司名称</td><td>{CO['legal']}</td></tr><tr><td>注册地址</td><td>{T['zh']['address']}</td></tr><tr><td>公司识别号 (IČO)</td><td>{CO['ico']}</td></tr><tr><td>增值税号 (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>商业登记</td><td>{T['zh']['register']}</td></tr><tr><td>电子邮箱</td><td>{CO['email']}</td></tr><tr><td>电话</td><td>{CO['phone']}</td></tr></table>"],
@@ -347,6 +347,7 @@ env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=True)
 tpl = env.get_template("tpl.html")
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/style.css")
 PAGES = [("home", "index.html"), ("contact", "contact.html")]
+for _c in T: T[_c]["js"]["legal"].pop("company", None)
 for code, label, path in LANGS:
     depth = path.count("/")
     root = "../" * depth
@@ -356,7 +357,7 @@ for code, label, path in LANGS:
     for page, fname in PAGES:
         langs = [dict(code=c, label=l, href=root + (os.path.dirname(p) + "/" if os.path.dirname(p) else "") + fname) for c, l, p in LANGS]
         html = tpl.render(code=code, t=t, js=T[code]["js"], co=CO, services=SERVICES, cities=CITIES, langs=langs, root=root,
-                          page=page, H="" if page == "home" else "index.html", company_html=T[code]["js"]["legal"]["company"][1])
+                          page=page, H="" if page == "home" else "index.html", company_html="")
         out = f"{OUT}/{base + '/' if base else ''}{fname}"
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w").write(html)

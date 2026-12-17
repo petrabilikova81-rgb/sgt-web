@@ -11,6 +11,68 @@
 <link rel="stylesheet" href="{{ root }}style.css">
 </head>
 <body>
+{% macro quote_form() %}
+<section id="quote" class="quote">
+  <div class="wrap">
+    <div class="side">
+      <div class="qh"><div class="eyebrow">{{ t.q_eyebrow }}</div>
+      <h2>{{ t.q_h2 }}</h2>
+      <p>{{ t.q_p }}</p></div>
+      <ol class="steps">
+        <li><i>1</i><div><b>{{ t.step1_t }}</b><br><span style="color:var(--muted)">{{ t.step1_d }}</span></div></li>
+        <li><i>2</i><div><b>{{ t.step2_t }}</b><br><span style="color:var(--muted)">{{ t.step2_d }}</span></div></li>
+        <li><i>3</i><div><b>{{ t.step3_t }}</b><br><span style="color:var(--muted)">{{ t.step3_d }}</span></div></li>
+      </ol>
+    </div>
+
+    <form id="qf" novalidate>
+      <div id="formBody">
+      <div class="grid">
+        <div class="fsec full"><i>1</i>{{ t.fs_trip }}</div>
+        <div class="c2">
+          <label>{{ t.trip_type }}</label>
+          <div class="seg">
+            <label><input type="radio" name="trip_type" value="One way" checked><span>{{ t.one_way }}</span></label>
+            <label><input type="radio" name="trip_type" value="Return"><span>{{ t.ret }}</span></label>
+            <label><input type="radio" name="trip_type" value="Multi-day tour"><span>{{ t.multi }}</span></label>
+          </div>
+        </div>
+        <div class="c2">
+          <label for="service">{{ t.service }} <em>*</em></label>
+          <select id="service" name="service" required>
+            <option value="">{{ t.select_service }}</option>
+            {% for s in services %}<option value="{{ s.value }}">{{ t[s.key+'_t'] }}</option>
+            {% endfor %}<option value="Not sure – please advise">{{ t.not_sure }}</option>
+          </select>
+        </div>
+        <div class="c2"><label for="from">{{ t.pickup }} <em>*</em></label><input id="from" name="pickup" required placeholder="{{ t.pickup_ph }}"></div>
+        <div class="c2"><label for="to">{{ t.dest }} <em>*</em></label><input id="to" name="destination" required placeholder="{{ t.dest_ph }}"></div>
+        <div><label for="date">{{ t.dep_date }} <em>*</em></label><input id="date" type="date" name="departure_date" required></div>
+        <div><label for="time">{{ t.pick_time }}</label><input id="time" type="time" name="pickup_time"></div>
+        <div id="retWrap" style="display:none"><label for="rdate">{{ t.ret_date }}</label><input id="rdate" type="date" name="return_date"></div>
+        <div><label for="pax">{{ t.pax }} <em>*</em></label><input id="pax" type="number" min="1" max="999" name="passengers" required placeholder="{{ t.pax_ph }}"></div>
+        <div class="full"><label for="notes">{{ t.notes }}</label><textarea rows="2" id="notes" name="message" placeholder="{{ t.notes_ph }}"></textarea></div>
+
+        <div class="fsec full sep"><i>2</i>{{ t.fs_contact }}</div>
+        <div class="cm"><label for="name">{{ t.name }} <em>*</em></label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="cm"><label for="company">{{ t.company }}</label><input id="company" name="company" autocomplete="organization"></div>
+        <div class="cm"><label for="email">{{ t.email }} <em>*</em></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+        <div class="cm"><label for="phone">{{ t.phone }}</label><input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="+421 …"></div>
+
+        <div class="full chk"><input type="checkbox" id="gdpr" required><label for="gdpr" style="margin:0;font-weight:400">{{ t.gdpr_a }}{{ " " if code!="zh" }}<a href="#" data-modal="privacy">{{ t.privacy }}</a>{{ t.gdpr_b }} <em>*</em></label></div>
+        <input type="hidden" name="language" value="{{ code|upper }}">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot">
+        <span style="font-size:13px;color:var(--muted)"><em style="color:#b3261e;font-style:normal">*</em> {{ t.required }}</span>
+        <button class="btn btn-p" type="submit" id="sendBtn">{{ t.send }} →</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endmacro %}
 
 <header>
   <div class="wrap nav" id="nav">
@@ -181,80 +243,10 @@
   </div>
 </section>
 
-<section id="quote" class="quote">
-  <div class="wrap">
-    <div class="side">
-      <div class="qh"><div class="eyebrow">{{ t.q_eyebrow }}</div>
-      <h2>{{ t.q_h2 }}</h2>
-      <p>{{ t.q_p }}</p></div>
-      <ol class="steps">
-        <li><i>1</i><div><b>{{ t.step1_t }}</b><br><span style="color:var(--muted)">{{ t.step1_d }}</span></div></li>
-        <li><i>2</i><div><b>{{ t.step2_t }}</b><br><span style="color:var(--muted)">{{ t.step2_d }}</span></div></li>
-        <li><i>3</i><div><b>{{ t.step3_t }}</b><br><span style="color:var(--muted)">{{ t.step3_d }}</span></div></li>
-      </ol>
-    </div>
-
-    <form id="qf" novalidate>
-      <div id="formBody">
-      <div class="grid">
-        <div class="fsec full"><i>1</i>{{ t.fs_trip }}</div>
-        <div class="c2">
-          <label>{{ t.trip_type }}</label>
-          <div class="seg">
-            <label><input type="radio" name="trip_type" value="One way" checked><span>{{ t.one_way }}</span></label>
-            <label><input type="radio" name="trip_type" value="Return"><span>{{ t.ret }}</span></label>
-            <label><input type="radio" name="trip_type" value="Multi-day tour"><span>{{ t.multi }}</span></label>
-          </div>
-        </div>
-        <div class="c2">
-          <label for="service">{{ t.service }} <em>*</em></label>
-          <select id="service" name="service" required>
-            <option value="">{{ t.select_service }}</option>
-            {% for s in services %}<option value="{{ s.value }}">{{ t[s.key+'_t'] }}</option>
-            {% endfor %}<option value="Not sure – please advise">{{ t.not_sure }}</option>
-          </select>
-        </div>
-        <div class="c2"><label for="from">{{ t.pickup }} <em>*</em></label><input id="from" name="pickup" required placeholder="{{ t.pickup_ph }}"></div>
-        <div class="c2"><label for="to">{{ t.dest }} <em>*</em></label><input id="to" name="destination" required placeholder="{{ t.dest_ph }}"></div>
-        <div><label for="date">{{ t.dep_date }} <em>*</em></label><input id="date" type="date" name="departure_date" required></div>
-        <div><label for="time">{{ t.pick_time }}</label><input id="time" type="time" name="pickup_time"></div>
-        <div id="retWrap" style="display:none"><label for="rdate">{{ t.ret_date }}</label><input id="rdate" type="date" name="return_date"></div>
-        <div><label for="pax">{{ t.pax }} <em>*</em></label><input id="pax" type="number" min="1" max="999" name="passengers" required placeholder="{{ t.pax_ph }}"></div>
-        <div class="full"><label for="notes">{{ t.notes }}</label><textarea rows="2" id="notes" name="message" placeholder="{{ t.notes_ph }}"></textarea></div>
-
-        <div class="fsec full sep"><i>2</i>{{ t.fs_contact }}</div>
-        <div class="cm"><label for="name">{{ t.name }} <em>*</em></label><input id="name" name="name" required autocomplete="name"></div>
-        <div class="cm"><label for="company">{{ t.company }}</label><input id="company" name="company" autocomplete="organization"></div>
-        <div class="cm"><label for="email">{{ t.email }} <em>*</em></label><input id="email" type="email" name="email" required autocomplete="email"></div>
-        <div class="cm"><label for="phone">{{ t.phone }}</label><input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="+421 …"></div>
-
-        <div class="full chk"><input type="checkbox" id="gdpr" required><label for="gdpr" style="margin:0;font-weight:400">{{ t.gdpr_a }}{{ " " if code!="zh" }}<a href="#" data-modal="privacy">{{ t.privacy }}</a>{{ t.gdpr_b }} <em>*</em></label></div>
-        <input type="hidden" name="language" value="{{ code|upper }}">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="form-foot">
-        <span style="font-size:13px;color:var(--muted)"><em style="color:#b3261e;font-style:normal">*</em> {{ t.required }}</span>
-        <button class="btn btn-p" type="submit" id="sendBtn">{{ t.send }} →</button>
-      </div>
-      <div class="msg" id="msg"></div>
-      </div>
-    </form>
-  </div>
-</section>
+{{ quote_form() }}
 
 {% else %}
-<section class="cpage">
-  <div class="wrap">
-    <div class="eyebrow">{{ t.contact_eyebrow }}</div>
-    <h1 class="ch1">{{ t.contact_h2 }}</h1>
-    <p class="clead">{{ t.contact_p }}</p>
-    <div class="cgrid">
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>{{ t.email }}</b><a href="mailto:{{ co.email }}">{{ co.email }}</a></div>
-      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>{{ t.phone }}</b><a href="tel:{{ co.phone_raw }}">{{ co.phone }}</a></div>
-    </div>
-    <div class="ccta"><div><h2>{{ t.q_h2 }}</h2><p>{{ t.q_p }}</p></div><a href="index.html#quote" class="btn btn-p">{{ t.cta_quote }} →</a></div>
-  </div>
-</section>
+{{ quote_form() }}
 {% endif %}
 </main>
 
