@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – SGT Slovakia Group Transport</title>
+<meta name="description" content="Coach, bus, minibus, van, VIP car and limousine hire, airport transfers and multi-day tours for travel agencies, DMCs and corporate clients across Central Europe.">
+<link rel="alternate" hreflang="en" href="contact.html">
+<link rel="alternate" hreflang="sk" href="sk/contact.html">
+<link rel="alternate" hreflang="de" href="de/contact.html">
+<link rel="alternate" hreflang="zh" href="zh/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a href="index.html" class="logo"><span class="lm">SGT<span class="dot">.</span></span><span class="ls">Slovakia Group Transport</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="contact.html" class="cur">Contact</a></li>
+      <li class="mq"><a href="index.html#quote">Request a Quote →</a></li>
+    </ul>
+    <div class="navr">
+      <div class="lang"><a href="contact.html" hreflang="en" class="on">EN</a><a href="sk/contact.html" hreflang="sk" class="">SK</a><a href="de/contact.html" hreflang="de" class="">DE</a><a href="zh/contact.html" hreflang="zh" class="">中文</a></div>
+      <a href="index.html#quote" class="btn btn-p">Request a Quote →</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="cpage">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h1 class="ch1">Get in touch.</h1>
+    <p class="clead">Send us an e-mail or give us a call – or request a quote online and we will get back to you, usually within one business day.</p>
+    <div class="cgrid">
+      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>E-mail</b><a href="mailto:info@sgtransport.sk">info@sgtransport.sk</a></div>
+      <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Phone</b><a href="tel:+421900000000">+421 900 000 000</a></div>
+    </div>
+    <div class="ccta"><div><h2>Tell us about your trip.</h2><p>Fill in the details and we will get back to you with a tailored offer, usually within one business day.</p></div><a href="index.html#quote" class="btn btn-p">Request a Quote →</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo"><span class="lm">SGT<span class="dot">.</span></span><span class="ls">Slovakia Group Transport</span></div><div style="font-weight:500;margin-top:10px">Slovakia Group Transport s.r.o.</div></div>
+      <div class="fl">
+        <a href="#" data-modal="terms">General Terms &amp; Conditions</a>
+        <a href="#" data-modal="privacy">Privacy Policy</a>
+        <a href="#" data-modal="cookies">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Slovakia Group Transport s.r.o. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div><h3 id="mt"></h3><div id="mb"></div><button class="btn btn-p" style="margin-top:10px" onclick="document.getElementById('modal').classList.remove('on')">Close</button></div></div>
+
+<script>
+/* ================== FORM_CONFIG ==================
+   Requests are delivered by Web3Forms (free) to your e-mail.
+   1) Go to https://web3forms.com and enter the e-mail that should receive requests.
+   2) Paste the Access Key you receive below (in every language file).          */
+const FORM_CONFIG = {
+  accessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  subject: "New quote request (EN) – SGT website"
+};
+/* ================================================== */
+const T = {"err_cfg": "The form is not connected yet: add your Web3Forms access key in FORM_CONFIG.", "err_fill": "Please fill in all required fields correctly.", "err_send": "Sorry, the request could not be sent. Please try again or e-mail us at info@sgtransport.sk.", "legal": {"company": ["Company details", "\u003ctable class=\u0027cotable\u0027\u003e\u003ctr\u003e\u003ctd\u003eCompany name\u003c/td\u003e\u003ctd\u003eSlovakia Group Transport s.r.o.\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eRegistered office\u003c/td\u003e\u003ctd\u003eHlavn\u00e1 123, 821 01 Bratislava, Slovakia\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eCompany ID (I\u010cO)\u003c/td\u003e\u003ctd\u003e55 123 456\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eVAT ID (I\u010c DPH)\u003c/td\u003e\u003ctd\u003eSK2123456789\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eCommercial register\u003c/td\u003e\u003ctd\u003eRegistered in the Commercial Register of the Municipal Court Bratislava III, Section: Sro, Insert No.: 98765/B\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003eE-mail\u003c/td\u003e\u003ctd\u003einfo@sgtransport.sk\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003ePhone\u003c/td\u003e\u003ctd\u003e+421 900 000 000\u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e"], "cookies": ["Cookie Policy", "\u003cp\u003eThis website uses no tracking or marketing cookies. Only technically necessary data may be stored by your browser.\u003c/p\u003e"], "privacy": ["Privacy Policy", "\n\u003cp\u003e\u003cb\u003e1. Controller.\u003c/b\u003e The controller of your personal data is Slovakia Group Transport s.r.o. Contact for data protection matters: info@sgtransport.sk.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e2. What data we process.\u003c/b\u003e The data you enter in the quote form: full name, company, e-mail, phone and trip details (route, dates, number of passengers, notes).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e3. Purpose and legal basis.\u003c/b\u003e We process the data only to prepare and send a quote and to communicate about your request. The legal basis is taking steps at your request prior to entering into a contract (Art. 6(1)(b) GDPR). For representatives of business clients, it is also our legitimate interest in business communication (Art. 6(1)(f) GDPR). We do not use the data for marketing without your separate consent.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e4. Recipients.\u003c/b\u003e The data may be processed by our processors: Web3Forms, which delivers the form, and the provider of our e-mail mailbox. If your request becomes an order, we pass the necessary trip details to the carrier from our partner network who performs the transport. We may also disclose data to public authorities where required by law.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e5. Transfers outside the EU.\u003c/b\u003e Some service providers may process data in the USA. Such transfers rely on the EU\u2013US Data Privacy Framework or the European Commission\u0027s standard contractual clauses.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e6. Retention.\u003c/b\u003e Requests that do not lead to an order are deleted within 24 months at the latest. If we conclude a contract, we keep the data for the period required by accounting and tax law.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e7. Your rights.\u003c/b\u003e You have the right of access, rectification, erasure, restriction of processing, data portability and the right to object to processing based on legitimate interest. Send your request to info@sgtransport.sk. You may also lodge a complaint with the Office for Personal Data Protection of the Slovak Republic (dataprotection.gov.sk).\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e8. Providing data\u003c/b\u003e is voluntary, but without it we cannot prepare a quote. We do not use automated decision-making or profiling.\u003c/p\u003e\n\u003cp\u003e\u003cb\u003e9. Cookies.\u003c/b\u003e This website uses no tracking or marketing cookies.\u003c/p\u003e\n"], "terms": ["General Terms \u0026 Conditions", "\u003cp\u003ePlease insert your General Terms \u0026 Conditions here, or link to a PDF document.\u003c/p\u003e"]}, "send": "Send request", "sending": "Sending\u2026", "sent": "Your request has been sent. We will reply to %s shortly.", "thanks": "Thank you, %s!"};
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.querySelectorAll('#nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+  document.getElementById('service').value=c.dataset.svc;
+  document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+}));
+
+if(document.getElementById('qf')){
+const ret=document.getElementById('retWrap');
+document.querySelectorAll('input[name=trip_type]').forEach(r=>r.addEventListener('change',()=>{
+  if(r.checked) ret.style.display = r.value==='One way' ? 'none' : 'block';
+}));
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('date').min=today; document.getElementById('rdate').min=today;
+document.getElementById('date').addEventListener('change',e=>document.getElementById('rdate').min=e.target.value);
+
+document.querySelectorAll('[data-modal]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); const [t,b]=T.legal[a.dataset.modal];
+  document.getElementById('mt').textContent=t; document.getElementById('mb').innerHTML=b;
+  document.getElementById('modal').classList.add('on');
+}));
+
+const form=document.getElementById('qf'), msg=document.getElementById('msg'), btn=document.getElementById('sendBtn');
+const esc=s=>String(s).replace(/[<>&"]/g,'');
+function show(type,text){msg.className='msg '+type;msg.textContent=text;}
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); msg.className='msg';
+  let ok=true, first=null;
+  form.querySelectorAll('[required]').forEach(f=>{
+    const bad = f.type==='checkbox' ? !f.checked : !f.value.trim() || (f.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
+    f.classList.toggle('err',bad); if(bad){ok=false; first=first||f;}
+  });
+  if(!ok){ show('bad',T.err_fill); first.focus(); return; }
+  if(form.botcheck.checked) return;
+
+  const data=Object.fromEntries(new FormData(form).entries());
+  delete data.botcheck;
+  if(data.trip_type==='One way') delete data.return_date;
+  const payload={access_key:FORM_CONFIG.accessKey,subject:FORM_CONFIG.subject,from_name:'SGT website',replyto:data.email,...data};
+
+  if(!FORM_CONFIG.accessKey || FORM_CONFIG.accessKey.startsWith('YOUR_')){ show('bad',T.err_cfg); return; }
+  btn.disabled=true; btn.textContent=T.sending;
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+    const j=await r.json();
+    if(!r.ok||!j.success) throw new Error(j.message||'Error');
+    document.getElementById('formBody').innerHTML='<div class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h3>'+T.thanks.replace('%s',esc(data.name))+'</h3><p style="color:var(--muted)">'+T.sent.replace('%s',esc(data.email))+'</p></div>';
+  }catch(err){
+    show('bad',T.err_send); btn.disabled=false; btn.textContent=T.send+' →';
+  }
+});
+}
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('netsvg').pauseAnimations();}catch(e){}
+</script>
+</body>
+</html>
