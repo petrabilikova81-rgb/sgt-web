@@ -6,9 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "docs")
 
 CO = dict(  # company data
-    legal="Slovakia Group Transport s.r.o.",  # placeholders – replace with real values
+    legal="LuxDesign, s.r.o.",  # e-mail, phone and web3forms_key are still placeholders
     email="info@sgtransport.sk", phone="+421 900 000 000", phone_raw="+421900000000",
-    ico="55 123 456", icdph="SK2123456789", web3forms_key="YOUR_WEB3FORMS_ACCESS_KEY",
+    ico="36 675 636", icdph="SK2022263089", web3forms_key="YOUR_WEB3FORMS_ACCESS_KEY",
 )
 
 CITIES = [
@@ -32,6 +32,7 @@ LANGS = [("en", "EN", "index.html"), ("sk", "SK", "sk/index.html"),
 
 T = {}
 T["en"] = dict(
+    operated_by="Operated by",
     st150="vehicles in our partner network",
     fs_trip="Trip details", fs_contact="Your contact details",
     contact_p="Send us an e-mail or give us a call – or request a quote online and we will get back to you, usually within one business day.",
@@ -87,8 +88,8 @@ T["en"] = dict(
     name="Full name", company="Company", email="E-mail", phone="Phone",
     gdpr_a="I acknowledge that my personal data will be processed to prepare a quote, as described in the", gdpr_b=".",
     required="required", send="Send request", contact_eyebrow="Contact", contact_h2="Get in touch.", office="Office",
-    address="Hlavná 123, 821 01 Bratislava, Slovakia",
-    register="Registered in the Commercial Register of the Municipal Court Bratislava III, Section: Sro, Insert No.: 98765/B",
+    address="Čerešňová 1677/13, 900 41 Rovinka, Slovakia",
+    register="",
     terms="General Terms & Conditions", privacy="Privacy Policy", cookies="Cookie Policy",
     rights="All rights reserved.", close="Close",
 )
@@ -101,12 +102,13 @@ T["en"]["js"] = dict(
     legal=dict(
         company=["Company details", f"<table class='cotable'><tr><td>Company name</td><td>{CO['legal']}</td></tr><tr><td>Registered office</td><td>{T['en']['address']}</td></tr><tr><td>Company ID (IČO)</td><td>{CO['ico']}</td></tr><tr><td>VAT ID (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>Commercial register</td><td>{T['en']['register']}</td></tr><tr><td>E-mail</td><td>{CO['email']}</td></tr><tr><td>Phone</td><td>{CO['phone']}</td></tr></table>"],
         terms=["General Terms & Conditions", "<p>Please insert your General Terms & Conditions here, or link to a PDF document.</p>"],
-        privacy=["Privacy Policy", P["en"].format(email=CO["email"])],
+        privacy=["Privacy Policy", P["en"].format(email=CO["email"], legal=CO["legal"], address=T["en"]["address"], ico=CO["ico"])],
 
         cookies=["Cookie Policy", "<p>This website uses no tracking or marketing cookies. Only technically necessary data may be stored by your browser.</p>"],
     ))
 
 T["sk"] = dict(
+    operated_by="Prevádzkovateľ:",
     st150="vozidiel v našej partnerskej sieti",
     fs_trip="Údaje o ceste", fs_contact="Vaše kontaktné údaje",
     contact_p="Napíšte nám e-mail alebo zavolajte – prípadne pošlite nezáväzný dopyt online a ozveme sa vám, zvyčajne do jedného pracovného dňa.",
@@ -162,8 +164,8 @@ T["sk"] = dict(
     name="Meno a priezvisko", company="Spoločnosť", email="E-mail", phone="Telefón",
     gdpr_a="Beriem na vedomie, že moje osobné údaje budú spracované na účely prípravy ponuky podľa zásad", gdpr_b=".",
     required="povinné", send="Odoslať dopyt", contact_eyebrow="Kontakt", contact_h2="Ozvite sa nám.", office="Kancelária",
-    address="Hlavná 123, 821 01 Bratislava, Slovensko",
-    register="Zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel: Sro, vložka č.: 98765/B",
+    address="Čerešňová 1677/13, 900 41 Rovinka, Slovensko",
+    register="",
     terms="Všeobecné obchodné podmienky", privacy="Ochrana osobných údajov", cookies="Zásady cookies",
     rights="Všetky práva vyhradené.", close="Zavrieť",
 )
@@ -176,12 +178,13 @@ T["sk"]["js"] = dict(
     legal=dict(
         company=["Údaje o spoločnosti", f"<table class='cotable'><tr><td>Obchodné meno</td><td>{CO['legal']}</td></tr><tr><td>Sídlo</td><td>{T['sk']['address']}</td></tr><tr><td>IČO</td><td>{CO['ico']}</td></tr><tr><td>IČ DPH</td><td>{CO['icdph']}</td></tr><tr><td>Obchodný register</td><td>{T['sk']['register']}</td></tr><tr><td>E-mail</td><td>{CO['email']}</td></tr><tr><td>Telefón</td><td>{CO['phone']}</td></tr></table>"],
         terms=["Všeobecné obchodné podmienky", "<p>Sem vložte znenie vašich všeobecných obchodných podmienok alebo odkaz na PDF dokument.</p>"],
-        privacy=["Ochrana osobných údajov", P["sk"].format(email=CO["email"])],
+        privacy=["Ochrana osobných údajov", P["sk"].format(email=CO["email"], legal=CO["legal"], address=T["sk"]["address"], ico=CO["ico"])],
 
         cookies=["Zásady cookies", "<p>Táto stránka nepoužíva sledovacie ani marketingové cookies. Váš prehliadač môže ukladať len technicky nevyhnutné údaje.</p>"],
     ))
 
 T["de"] = dict(
+    operated_by="Betrieben von",
     st150="Fahrzeuge in unserem Partnernetzwerk",
     fs_trip="Reisedaten", fs_contact="Ihre Kontaktdaten",
     contact_p="Schreiben Sie uns eine E-Mail oder rufen Sie an – oder fordern Sie online ein Angebot an. Wir melden uns in der Regel innerhalb eines Werktages.",
@@ -237,8 +240,8 @@ T["de"] = dict(
     name="Vor- und Nachname", company="Firma", email="E-Mail", phone="Telefon",
     gdpr_a="Ich nehme zur Kenntnis, dass meine personenbezogenen Daten zur Erstellung eines Angebots gemäß der", gdpr_b=" verarbeitet werden.",
     required="Pflichtfeld", send="Anfrage senden", contact_eyebrow="Kontakt", contact_h2="Nehmen Sie Kontakt auf.", office="Büro",
-    address="Hlavná 123, 821 01 Bratislava, Slowakei",
-    register="Eingetragen im Handelsregister des Stadtgerichts Bratislava III, Abteilung: Sro, Einlage Nr.: 98765/B",
+    address="Čerešňová 1677/13, 900 41 Rovinka, Slowakei",
+    register="",
     terms="Allgemeine Geschäftsbedingungen", privacy="Datenschutzerklärung", cookies="Cookie-Richtlinie",
     rights="Alle Rechte vorbehalten.", close="Schließen",
 )
@@ -251,12 +254,13 @@ T["de"]["js"] = dict(
     legal=dict(
         company=["Impressum", f"<table class='cotable'><tr><td>Firmenname</td><td>{CO['legal']}</td></tr><tr><td>Sitz</td><td>{T['de']['address']}</td></tr><tr><td>Firmen-ID (IČO)</td><td>{CO['ico']}</td></tr><tr><td>USt-IdNr. (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>Handelsregister</td><td>{T['de']['register']}</td></tr><tr><td>E-Mail</td><td>{CO['email']}</td></tr><tr><td>Telefon</td><td>{CO['phone']}</td></tr></table>"],
         terms=["Allgemeine Geschäftsbedingungen", "<p>Fügen Sie hier Ihre Allgemeinen Geschäftsbedingungen ein oder verlinken Sie ein PDF-Dokument.</p>"],
-        privacy=["Datenschutzerklärung", P["de"].format(email=CO["email"])],
+        privacy=["Datenschutzerklärung", P["de"].format(email=CO["email"], legal=CO["legal"], address=T["de"]["address"], ico=CO["ico"])],
 
         cookies=["Cookie-Richtlinie", "<p>Diese Website verwendet keine Tracking- oder Marketing-Cookies. Ihr Browser speichert gegebenenfalls nur technisch notwendige Daten.</p>"],
     ))
 
 T["zh"] = dict(
+    operated_by="运营方：",
     st150="辆合作伙伴车辆",
     fs_trip="行程信息", fs_contact="您的联系方式",
     contact_p="欢迎发送电子邮件或致电我们，也可在线提交询价，我们通常会在一个工作日内回复。",
@@ -312,8 +316,8 @@ T["zh"] = dict(
     name="姓名", company="公司", email="电子邮箱", phone="电话",
     gdpr_a="我知悉我的个人数据将按照", gdpr_b="被处理，用于准备报价。",
     required="必填", send="提交询价", contact_eyebrow="联系我们", contact_h2="欢迎联系。", office="办公地址",
-    address="Hlavná 123, 821 01 Bratislava, 斯洛伐克",
-    register="已在布拉迪斯拉发第三市法院商业登记处注册，登记部分：Sro，登记号：98765/B",
+    address="Čerešňová 1677/13, 900 41 Rovinka, 斯洛伐克",
+    register="",
     terms="一般条款与条件", privacy="隐私政策", cookies="Cookie政策",
     rights="版权所有。", close="关闭",
 )
@@ -326,7 +330,7 @@ T["zh"]["js"] = dict(
     legal=dict(
         company=["公司信息", f"<table class='cotable'><tr><td>公司名称</td><td>{CO['legal']}</td></tr><tr><td>注册地址</td><td>{T['zh']['address']}</td></tr><tr><td>公司识别号 (IČO)</td><td>{CO['ico']}</td></tr><tr><td>增值税号 (IČ DPH)</td><td>{CO['icdph']}</td></tr><tr><td>商业登记</td><td>{T['zh']['register']}</td></tr><tr><td>电子邮箱</td><td>{CO['email']}</td></tr><tr><td>电话</td><td>{CO['phone']}</td></tr></table>"],
         terms=["一般条款与条件", "<p>请在此处插入您的一般条款与条件，或链接至PDF文件。</p>"],
-        privacy=["隐私政策", P["zh"].format(email=CO["email"])],
+        privacy=["隐私政策", P["zh"].format(email=CO["email"], legal=CO["legal"], address=T["zh"]["address"], ico=CO["ico"])],
 
         cookies=["Cookie政策", "<p>本网站不使用任何跟踪或营销Cookie。您的浏览器可能仅存储技术上必要的数据。</p>"],
     ))

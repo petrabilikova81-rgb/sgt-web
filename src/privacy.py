@@ -2,7 +2,7 @@
 P = {}
 
 P["sk"] = """
-<p><b>1. Prevádzkovateľ.</b> Prevádzkovateľom osobných údajov je Slovakia Group Transport s.r.o. Kontakt vo veciach ochrany osobných údajov: {email}.</p>
+<p><b>1. Prevádzkovateľ.</b> Prevádzkovateľom osobných údajov je spoločnosť {legal}, so sídlom {address}, IČO: {ico}, ktorá prevádzkuje značku SGT – Slovakia Group Transport. Kontakt vo veciach ochrany osobných údajov: {email}.</p>
 <p><b>2. Aké údaje spracúvame.</b> Údaje, ktoré zadáte do dopytového formulára: meno a priezvisko, spoločnosť, e-mail, telefón a údaje o ceste (trasa, termín, počet osôb, poznámky).</p>
 <p><b>3. Účel a právny základ.</b> Údaje spracúvame len na prípravu a zaslanie cenovej ponuky a na komunikáciu o vašom dopyte. Právnym základom je vykonanie opatrení pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR). Pri zástupcoch firemných klientov je právnym základom aj náš oprávnený záujem na obchodnej komunikácii (čl. 6 ods. 1 písm. f) GDPR). Údaje nepoužívame na marketing bez vášho samostatného súhlasu.</p>
 <p><b>4. Príjemcovia.</b> Údaje môžu spracúvať naši sprostredkovatelia: služba Web3Forms, ktorá doručuje formulár, a poskytovateľ našej e-mailovej schránky. Ak sa dopyt zmení na objednávku, nevyhnutné údaje o ceste poskytneme dopravcovi z našej partnerskej siete, ktorý prepravu vykoná. Údaje môžeme poskytnúť aj orgánom verejnej moci, ak to vyžaduje zákon.</p>
@@ -14,7 +14,7 @@ P["sk"] = """
 """
 
 P["en"] = """
-<p><b>1. Controller.</b> The controller of your personal data is Slovakia Group Transport s.r.o. Contact for data protection matters: {email}.</p>
+<p><b>1. Controller.</b> The controller of your personal data is {legal}, registered office {address}, company ID (IČO): {ico}, which operates the SGT – Slovakia Group Transport brand. Contact for data protection matters: {email}.</p>
 <p><b>2. What data we process.</b> The data you enter in the quote form: full name, company, e-mail, phone and trip details (route, dates, number of passengers, notes).</p>
 <p><b>3. Purpose and legal basis.</b> We process the data only to prepare and send a quote and to communicate about your request. The legal basis is taking steps at your request prior to entering into a contract (Art. 6(1)(b) GDPR). For representatives of business clients, it is also our legitimate interest in business communication (Art. 6(1)(f) GDPR). We do not use the data for marketing without your separate consent.</p>
 <p><b>4. Recipients.</b> The data may be processed by our processors: Web3Forms, which delivers the form, and the provider of our e-mail mailbox. If your request becomes an order, we pass the necessary trip details to the carrier from our partner network who performs the transport. We may also disclose data to public authorities where required by law.</p>
@@ -26,7 +26,7 @@ P["en"] = """
 """
 
 P["de"] = """
-<p><b>1. Verantwortlicher.</b> Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist die Slovakia Group Transport s.r.o. Kontakt in Datenschutzfragen: {email}.</p>
+<p><b>1. Verantwortlicher.</b> Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist die {legal}, Sitz {address}, Firmen-ID (IČO): {ico}, die die Marke SGT – Slovakia Group Transport betreibt. Kontakt in Datenschutzfragen: {email}.</p>
 <p><b>2. Welche Daten wir verarbeiten.</b> Die Daten, die Sie im Anfrageformular angeben: Vor- und Nachname, Firma, E-Mail, Telefon und Reisedaten (Route, Termine, Personenzahl, Hinweise).</p>
 <p><b>3. Zweck und Rechtsgrundlage.</b> Wir verarbeiten die Daten ausschließlich zur Erstellung und Übermittlung eines Angebots und zur Kommunikation über Ihre Anfrage. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Bei Vertretern von Geschäftskunden ist Rechtsgrundlage zudem unser berechtigtes Interesse an geschäftlicher Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). Ohne Ihre gesonderte Einwilligung nutzen wir die Daten nicht für Werbung.</p>
 <p><b>4. Empfänger.</b> Die Daten können von unseren Auftragsverarbeitern verarbeitet werden: Web3Forms, das das Formular zustellt, und dem Anbieter unseres E-Mail-Postfachs. Wird aus der Anfrage ein Auftrag, geben wir die notwendigen Reisedaten an das Busunternehmen aus unserem Partnernetzwerk weiter, das die Beförderung durchführt. Behörden erhalten Daten, soweit dies gesetzlich vorgeschrieben ist.</p>
@@ -38,7 +38,7 @@ P["de"] = """
 """
 
 P["zh"] = """
-<p><b>1. 数据控制者。</b>您的个人数据控制者为 Slovakia Group Transport s.r.o.。数据保护事宜联系方式：{email}。</p>
+<p><b>1. 数据控制者。</b>您的个人数据控制者为 {legal}，注册地址：{address}，公司识别号（IČO）：{ico}，该公司运营 SGT – Slovakia Group Transport 品牌。数据保护事宜联系方式：{email}。</p>
 <p><b>2. 我们处理哪些数据。</b>您在询价表单中填写的数据：姓名、公司、电子邮箱、电话及行程信息（路线、日期、人数、备注）。</p>
 <p><b>3. 目的与法律依据。</b>我们仅为准备和发送报价以及就您的询价进行沟通而处理这些数据。法律依据为应您的要求在订立合同前采取的措施（GDPR第6条第1款b项）。对于企业客户的代表，法律依据还包括我们在商业沟通方面的正当利益（GDPR第6条第1款f项）。未经您另行同意，我们不会将数据用于营销。</p>
 <p><b>4. 数据接收方。</b>数据可能由我们的处理者处理：负责传送表单的 Web3Forms，以及我们电子邮箱的服务提供商。如询价转为订单，我们会将必要的行程信息提供给执行运输的合作网络承运商。在法律要求时，我们也可能向公共机关提供数据。</p>
