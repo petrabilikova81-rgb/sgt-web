@@ -323,3 +323,25 @@ footer .logo .ls{color:#9db2d5}
 .feats{background:#eef2f8}
 header{background:rgba(247,249,252,.94)}
 .hero-img{mix-blend-mode:normal!important}
+
+.card img{width:auto;height:auto}
+.hero-img{height:auto}
+/* DMC page */
+.dmc-hero{padding:64px 0 36px}
+.dh2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;margin-bottom:22px}
+.dmc-jobs,.dmc-why,.dmc-faq{padding:36px 0}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.job{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.job h3{font-size:18px;margin-bottom:8px}
+.job p{color:var(--muted);font-size:15px}
+.why{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;max-width:900px}
+.why li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.why svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:1px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px;max-width:900px}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px}
+.faq p{color:#3b423d;margin-top:10px;font-size:15px}
+@media(max-width:960px){.jgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.jgrid,.why{grid-template-columns:1fr}.dmc-hero{padding-top:40px}}
+/* mobile menu: scroll horizontally if it does not fit */
+@media(max-width:760px){.nav ul,.nav.open ul{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}}
+@media(max-width:760px){.nav ul .mq,.nav.open ul .mq{display:none}.nav ul,.nav.open ul{justify-content:space-between;gap:10px}}

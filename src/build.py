@@ -346,8 +346,33 @@ T["es"]["js"]["legal"]["privacy"][1] = PRIVACY_ES.format(email=CO["email"], lega
 env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=True)
 tpl = env.get_template("tpl.html")
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/style.css")
-PAGES = [("home", "index.html"), ("contact", "contact.html")]
+import json as _json
+from dmc_texts import D as _D
+BASE = "https://petrabilikova81-rgb.github.io/sgt-web/"   # change to https://www.sgtransport.sk/ once the domain is live
+OG_LOCALE = {"en": "en_GB", "sk": "sk_SK", "de": "de_DE", "es": "es_ES", "zh": "zh_CN"}
+for _c in T:
+    T[_c].update(_D[_c])
+PAGES = [("home", "index.html"), ("dmc", "dmc.html"), ("contact", "contact.html")]
 for _c in T: T[_c]["js"]["legal"].pop("company", None)
+
+def abs_url(lang_path, fname):
+    d = os.path.dirname(lang_path)
+    p = (d + "/" if d else "") + ("" if fname == "index.html" else fname)
+    return BASE + p
+
+def jsonld(code, t, page, url):
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "SGT – Slovakia Group Transport",
+           "alternateName": "SGT", "url": BASE, "logo": BASE + "favicon.png",
+           "areaServed": [{"@type": "Country", "name": "Slovakia"}, {"@type": "Place", "name": "Europe"}]}
+    services = [{"@type": "Service", "name": t[k + "_t"], "description": t[k + "_d"], "provider": {"@id": BASE + "#org"},
+                 "areaServed": ["Slovakia", "Europe"], "serviceType": t[k + "_t"]} for k in ("s1", "s2", "s3", "s4")]
+    graph = [org, {"@type": "WebPage", "@id": url, "url": url, "name": t["dmc_title"] if page == "dmc" else (t["contact_title"] if page == "contact" else t["meta_title"]),
+                   "inLanguage": code, "isPartOf": {"@type": "WebSite", "name": "SGT – Slovakia Group Transport", "url": BASE}}] + services
+    if page == "dmc":
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]})
+    return _json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+sitemap = []
 for code, label, path in LANGS:
     depth = path.count("/")
     root = "../" * depth
@@ -355,10 +380,24 @@ for code, label, path in LANGS:
     t = {k: v for k, v in T[code].items() if k != "js"}
     assert set(t) == {k for k in T["en"] if k != "js"}, (code, set(T["en"]) ^ set(T[code]))
     for page, fname in PAGES:
-        langs = [dict(code=c, label=l, href=root + (os.path.dirname(p) + "/" if os.path.dirname(p) else "") + fname) for c, l, p in LANGS]
+        langs = [dict(code=c, label=l, href=root + (os.path.dirname(p) + "/" if os.path.dirname(p) else "") + fname, abs=abs_url(p, fname)) for c, l, p in LANGS]
+        url = abs_url(path, fname)
         html = tpl.render(code=code, t=t, js=T[code]["js"], co=CO, services=SERVICES, cities=CITIES, langs=langs, root=root,
-                          page=page, H="" if page == "home" else "index.html", company_html="")
+                          page=page, H="" if page == "home" else "index.html", company_html="",
+                          canonical=url, xdefault=abs_url("index.html", fname), base=BASE, og_locale=OG_LOCALE[code],
+                          jsonld=jsonld(code, t, page, url))
         out = f"{OUT}/{base + '/' if base else ''}{fname}"
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w").write(html)
+        sitemap.append((url, [(c, abs_url(p, fname)) for c, l, p in LANGS], page))
         print("built", out)
+
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for url, alts, page in sitemap:
+    sm.append(f"  <url><loc>{url}</loc><priority>{'1.0' if page == 'home' else ('0.9' if page == 'dmc' else '0.6')}</priority>")
+    for c, u in alts:
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="{c if c != "zh" else "zh-Hans"}" href="{u}"/>')
+    sm.append("  </url>")
+sm.append("</urlset>")
+open(f"{OUT}/sitemap.xml", "w").write("\n".join(sm) + "\n")
+open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")

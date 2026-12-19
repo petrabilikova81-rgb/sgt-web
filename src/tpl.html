@@ -3,10 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t.nav_contact ~ " – SGT Slovakia Group Transport" if page=="contact" else t.meta_title }}</title>
-<meta name="description" content="{{ t.meta_desc }}">
-{% for l in langs %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.href }}">
-{% endfor %}<link rel="preconnect" href="https://fonts.googleapis.com">
+{% set ptitle = t.contact_title if page=="contact" else (t.dmc_title if page=="dmc" else t.meta_title) %}{% set pdesc = t.contact_desc if page=="contact" else (t.dmc_desc if page=="dmc" else t.meta_desc) %}<title>{{ ptitle }}</title>
+<meta name="description" content="{{ pdesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{% for l in langs %}<link rel="alternate" hreflang="{{ l.code if l.code!='zh' else 'zh-Hans' }}" href="{{ l.abs }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ xdefault }}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SGT – Slovakia Group Transport">
+<meta property="og:title" content="{{ ptitle }}">
+<meta property="og:description" content="{{ pdesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base }}img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ og_locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ root }}favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<meta name="theme-color" content="#1f4fa3">
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ root }}style.css">
 </head>
@@ -80,6 +97,7 @@
     <ul>
       <li><a href="{{ H }}#services">{{ t.nav_services }}</a></li>
       <li><a href="{{ H }}#about">{{ t.nav_about }}</a></li>
+      <li><a href="dmc.html" class="{{ 'cur' if page=='dmc' }}">{{ t.nav_dmc }}</a></li>
       <li><a href="contact.html" class="{{ 'cur' if page=='contact' }}">{{ t.nav_contact }}</a></li>
       <li class="mq"><a href="{{ H }}#quote">{{ t.cta_short }} →</a></li>
     </ul>
@@ -104,7 +122,7 @@
         <a href="#services" class="btn btn-o">{{ t.btn_services }}</a>
       </div>
     </div>
-    <img class="hero-img" src="{{ root }}img/hero.png" alt="{{ t.alt_hero }}">
+    <img class="hero-img" src="{{ root }}img/hero.png" alt="{{ t.alt_hero }}" width="520" height="205" fetchpriority="high">
   </div>
   <div class="wrap">
     <div class="feats">
@@ -219,7 +237,7 @@
   <div class="wrap">
     <div class="sh"><div class="eyebrow">{{ t.svc_eyebrow }}</div><h2>{{ t.svc_h2 }}</h2></div>
     <div class="svc">
-      {% for s in services %}<div class="card" data-svc="{{ s.value }}"><div class="im"><img src="{{ root }}img/{{ s.img }}.jpg" alt="{{ t[s.key+'_t'] }}"></div><h3>{{ t[s.key+'_t'] }}</h3><p>{{ t[s.key+'_d'] }}</p></div>
+      {% for s in services %}<div class="card" data-svc="{{ s.value }}"><div class="im"><img src="{{ root }}img/{{ s.img }}.jpg" alt="{{ t[s.key+'_t'] }}" loading="lazy" width="174" height="74"></div><h3>{{ t[s.key+'_t'] }}</h3><p>{{ t[s.key+'_d'] }}</p></div>
       {% endfor %}
     </div>
   </div>
@@ -245,6 +263,41 @@
 
 {{ quote_form() }}
 
+{% elif page=="dmc" %}
+<section class="dmc-hero">
+  <div class="wrap">
+    <div class="eyebrow">{{ t.dmc_eyebrow }}</div>
+    <h1 class="ch1">{{ t.dmc_h1 }}</h1>
+    <p class="clead">{{ t.dmc_lead }}</p>
+    <a href="#quote" class="btn btn-p">{{ t.cta_quote }} →</a>
+  </div>
+</section>
+<section class="dmc-jobs">
+  <div class="wrap">
+    <h2 class="dh2">{{ t.dmc_jobs_h }}</h2>
+    <div class="jgrid">
+      {% for i in range(1,7) %}<article class="job"><h3>{{ t['j%d_t'|format(i)] }}</h3><p>{{ t['j%d_d'|format(i)] }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="dmc-why">
+  <div class="wrap">
+    <h2 class="dh2">{{ t.dmc_why_h }}</h2>
+    <ul class="why">
+      {% for i in range(1,7) %}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ t['w%d'|format(i)] }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="dmc-faq">
+  <div class="wrap">
+    <h2 class="dh2">{{ t.dmc_faq_h }}</h2>
+    {% for q,a in t.faq %}<details class="faq"><summary>{{ q }}</summary><p>{{ a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{{ quote_form() }}
 {% else %}
 {{ quote_form() }}
 {% endif %}
